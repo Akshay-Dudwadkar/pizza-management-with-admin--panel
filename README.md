@@ -174,6 +174,3 @@ Feel free to fork, modify, and improve this project!
 
 **Last Updated:** March 11, 2026
 
-git remote add origin https://github.com/NalavadeRasika/pizz.git
-git branch -M main
-git push -u origin maing
