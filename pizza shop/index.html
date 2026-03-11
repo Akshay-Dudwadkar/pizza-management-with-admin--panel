@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🍕 JB Pizza's - Premium Pizza Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo-emoji">🍕</span>
+      <span class="brand-title">JB Pizza's</span>
+    </div>
+    <nav class="main-nav">
+      <a href="#" onclick="showPage('home')" class="nav-link active">Home</a>
+      <a href="#" onclick="showPage('menu')" class="nav-link">Menu</a>
+      <a href="#" onclick="showPage('offers')" class="nav-link">Special Offers</a>
+      <a href="#" onclick="showPage('orders')" class="nav-link">My Orders</a>
+      <a href="#" onclick="showPage('about')" class="nav-link">About</a>
+      <a href="#" onclick="showPage('contact')" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="adminToggle" class="btn btn-admin" onclick="showPage('admin')">👨‍💼 Admin</button>
+      <!-- login button shown when no user is logged in -->
+      <button id="openLoginBtn" class="btn btn-outline" onclick="showPage('login')">👤 Login</button>
+      <!-- account button shown once user logs in -->
+      <button id="accountBtn" class="btn btn-outline" style="display:none" onclick="showPage('account')">👤 My Account</button>
+      <button id="openCartBtn" class="btn btn-primary cart-btn" onclick="showPage('cart')">🛒 Cart <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- HOME SECTION -->
+    <section id="home" class="page hero-section active">
+      <div class="hero-content">
+        <h1>Welcome to JB Pizza's 🍕</h1>
+        <p>Fresh, Hot & Delicious Pizza Delivered to Your Door</p>
+        <button class="btn btn-primary btn-large" onclick="showPage('menu')">🛍️ Order Now</button>
+      </div>
+      <div class="featured">
+        <h2>Featured Pizzas</h2>
+        <div class="cards" id="featured-cards">
+          <!-- dynamically populated from server -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="page">
+      <h2>Our Delicious Menu</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterMenu('all', this)">✅ All</button>
+        <button class="filter-btn" onclick="filterMenu('veg', this)">🥬 Vegetarian</button>
+        <button class="filter-btn" onclick="filterMenu('non-veg', this)">🍗 Non-Veg</button>
+      </div>
+      <div class="menu-grid" id="menu-grid">
+        <!-- items will be populated dynamically -->
+      </div>
+    </section>
+
+    <!-- OFFERS SECTION -->
+    <section id="offers" class="page">
+      <h2>Special Offers & Combos</h2>
+      <div class="offers-grid">
+        <div class="offer-card">
+          <div class="offer-badge">Family Deal</div>
+          <div class="offer-emoji">👨‍👩‍👧‍👦</div>
+          <h3>Family Combo</h3>
+          <p class="original-price"><s>₹999</s></p>
+          <p class="offer-price">₹699</p>
+          <p class="offer-desc">2 Large Pizzas + 4 Drinks + Garlic Bread</p>
+          <button class="add-to-cart btn btn-small" data-name="Family Combo" data-price="699">Add to Cart</button>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">Save 30%</div>
+          <div class="offer-emoji">🎉</div>
+          <h3>Party Pack</h3>
+          <p class="original-price"><s>₹1499</s></p>
+          <p class="offer-price">₹999</p>
+          <p class="offer-desc">3 Medium Pizzas + 6 Drinks + Sides</p>
+          <button class="add-to-cart btn btn-small" data-name="Party Pack" data-price="999">Add to Cart</button>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">Best Deal</div>
+          <div class="offer-emoji">⭐</div>
+          <h3>Weekend Special</h3>
+          <p class="original-price"><s>₹349</s></p>
+          <p class="offer-price">₹249</p>
+          <p class="offer-desc">Any Large Pizza + 1 Drink</p>
+          <button class="add-to-cart btn btn-small" data-name="Weekend Special" data-price="249">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="page">
+      <h2>About JB Pizza's</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>🎯 A Slice of Excellence Since 2020</h3>
+          <p>At JB Pizza's, we believe that great pizza starts with great ingredients. Every pizza is handcrafted with passion, using only the finest fresh ingredients and bold flavors that make your taste buds dance.</p>
+          <p>We're committed to delivering not just delicious food, but an unforgettable experience in every order.</p>
+          <ul class="features-list">
+            <li>✅ Fresh dough made in-house daily</li>
+            <li>✅ Locally sourced toppings</li>
+            <li>✅ 30-minute delivery guarantee</li>
+            <li>✅ 100% customer satisfaction</li>
+            <li>✅ Hygienic preparation standards</li>
+            <li>✅ Friendly & quick service</li>
+          </ul>
+        </div>
+        <div class="about-stats">
+          <div class="stat">
+            <h4>50K+</h4>
+            <p>Happy Customers</p>
+          </div>
+          <div class="stat">
+            <h4>1000+</h4>
+            <p>Orders Daily</p>
+          </div>
+          <div class="stat">
+            <h4>4.8⭐</h4>
+            <p>Average Rating</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="page">
+      <h2>Get in Touch</h2>
+      <div class="contact-grid">
+        <form id="contactForm" class="form-card" onsubmit="handleContact(event)">
+          <h3>Send us a Message</h3>
+          <label>Full Name <input type="text" id="contactName" required></label>
+          <label>Email <input type="email" id="contactEmail" required></label>
+          <label>Phone <input type="tel" id="contactPhone" required></label>
+          <label>Message <textarea id="contactMessage" rows="4" placeholder="Your message here..." required></textarea></label>
+          <button class="btn btn-primary" type="submit">📧 Send Message</button>
+        </form>
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <div class="info-item">
+            <span class="icon">📍</span>
+            <div>
+              <h4>Address</h4>
+              <p>123 Pizza Street<br>Mumbai, India 400001</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon">📞</span>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 98765 43210<br>+91 98765 43211</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon">✉️</span>
+            <div>
+              <h4>Email</h4>
+              <p>support@jbpizzas.com<br>orders@jbpizzas.com</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon">⏰</span>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon-Sun: 11:00 AM - 11:00 PM<br>Delivery till 12:00 AM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN SECTION -->
+    <section id="login" class="page">
+      <h2>Customer Login</h2>
+      <form id="loginForm" class="form-card" onsubmit="handleLogin(event)">
+        <label>Email <input type="email" id="loginEmail" required></label>
+        <label>Password <input type="password" id="loginPassword" required></label>
+        <button class="btn btn-primary" type="submit">🔓 Login</button>
+      </form>
+      <p class="text-center">No account? <a href="#" onclick="showPage('register')" class="link">Create one</a></p>
+    </section>
+
+    <!-- ACCOUNT SECTION (visible after login) -->
+    <section id="account" class="page">
+      <h2>My Account</h2>
+      <div id="accountInfo" class="form-card">
+        <p><strong>Email:</strong> <span id="accountEmail"></span></p>
+        <p><strong>Customer Details:</strong> Access your personal information and history here.</p>
+        <p><strong>Our Hours:</strong> Mon-Sun: 11:00 AM - 11:00 PM (Delivery till 12:00 AM)</p>
+        <button id="viewOrdersBtn" class="btn btn-primary" onclick="autoViewOrders()">📦 View My Orders</button>
+        <button class="btn btn-outline" onclick="logoutUser()">🚪 Logout</button>
+      </div>
+      <div id="accountOrders" class="orders-list"></div>
+    </section>
+
+    <!-- REGISTRATION SECTION -->
+    <section id="register" class="page">
+      <h2>Create Your Account</h2>
+      <form id="registerForm" class="form-card" onsubmit="handleRegister(event)">
+        <label>Full Name <input type="text" id="regName" required></label>
+        <label>Email <input type="email" id="regEmail" required></label>
+        <label>Phone <input type="tel" id="regPhone" required></label>
+        <label>Password <input type="password" id="regPassword" minlength="6" required></label>
+        <label>Confirm Password <input type="password" id="regConfirm" minlength="6" required></label>
+        <button class="btn btn-primary" type="submit">✍️ Register</button>
+      </form>
+      <p class="text-center">Already a member? <a href="#" onclick="showPage('login')" class="link">Login</a></p>
+    </section>
+
+    <!-- ORDERS SECTION -->
+    <section id="orders" class="page">
+      <h2>My Orders 📋</h2>
+      <div class="orders-container">
+        <form onsubmit="viewOrders(event)" class="form-card">
+          <label>Enter your UPI ID (optional if you've ordered before) <input type="text" id="ordersUpi" placeholder="example@upi"></label>
+          <button class="btn btn-primary" type="submit">🔍 View Orders</button>
+        </form>
+        <div id="ordersList" class="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- CART SECTION -->
+    <section id="cart" class="page">
+      <h2>Your Shopping Cart 🛒</h2>
+      <div class="cart-container">
+        <div id="cart-items" class="cart-items"><p style="text-align:center; color:#999;">Your cart is empty. Start ordering!</p></div>
+        <div class="cart-summary-card">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span id="subtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee:</span>
+            <span id="delivery">₹50</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Amount:</span>
+            <span id="totalAmount">₹50</span>
+          </div>
+          <label>📱 UPI ID <input type="text" id="upi" placeholder="example@upi"></label>
+          <button id="confirmPayment" class="btn btn-primary btn-block" onclick="handlePayment()">💳 Proceed to Payment</button>
+          <button id="clearCartBtn" class="btn btn-outline btn-block" onclick="clearCart()">🗑️ Clear Cart</button>
+          <p id="success-msg" class="success-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANEL -->
+    <section id="admin" class="page">
+      <div class="admin-panel">
+        <h2>🔐 Admin Dashboard</h2>
+        <div id="adminLoginForm" class="admin-login">
+          <p class="admin-note">📌 Demo Credentials: <strong>admin</strong> / <strong>password123</strong></p>
+          <form onsubmit="loginAdmin(event)">
+            <input type="text" id="adminUser" placeholder="Username" required>
+            <input type="password" id="adminPass" placeholder="Password" required>
+            <button class="btn btn-primary" type="submit">🔐 Admin Login</button>
+          </form>
+        </div>
+        <div id="adminDashboard" class="admin-dashboard" style="display:none;">
+          <div class="admin-header">
+            <h3>Welcome, Admin! 👋</h3>
+            <button class="btn btn-danger" onclick="logoutAdmin()">🚪 Logout</button>
+          </div>
+          
+          <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchAdminTab(event,'products')">📦 Manage Pizzas</button>
+            <button class="tab-btn" onclick="switchAdminTab(event,'customers')">👥 Customers</button>
+            <button class="tab-btn" onclick="switchAdminTab(event,'analytics')">📊 Analytics</button>
+          </div>
+
+          <!-- PRODUCTS TAB -->
+          <div id="products-tab" class="admin-tab active">
+            <h3>➕ Add New Pizza</h3>
+            <form onsubmit="addPizza(event)" class="admin-form">
+              <input type="text" id="pizzaName" placeholder="Pizza Name" required>
+              <input type="file" id="pizzaImage" accept="image/*">
+              <input type="number" id="pizzaPrice" placeholder="Price (₹)" required>
+              <select id="pizzaCategory" required>
+                <option value="">Select Category</option>
+                <option value="veg">🥬 Vegetarian</option>
+                <option value="non-veg">🍗 Non-Veg</option>
+              </select>
+              <textarea id="pizzaDesc" placeholder="Description" required></textarea>
+              <button class="btn btn-primary" type="submit">➕ Add Pizza</button>
+            </form>
+            <h3>📋 Pizza List</h3>
+            <div id="pizzasList" class="admin-list"></div>
+          </div>
+
+          <!-- CUSTOMERS TAB -->
+          <div id="customers-tab" class="admin-tab">
+            <h3>👥 Customer Profiles</h3>
+            <div id="customersList" class="customers-grid"></div>
+          </div>
+
+          <!-- ANALYTICS TAB -->
+          <div id="analytics-tab" class="admin-tab">
+            <h3>📊 Store Analytics</h3>
+            <div class="analytics-grid">
+              <div class="analytics-card">
+                <h4>Total Orders</h4>
+                <p class="big-number" id="totalOrders">0</p>
+              </div>
+              <div class="analytics-card">
+                <h4>Total Revenue</h4>
+                <p class="big-number" id="totalRevenue">₹0</p>
+              </div>
+              <div class="analytics-card">
+                <h4>Today's Orders</h4>
+                <p class="big-number" id="todayOrders">0</p>
+              </div>
+              <div class="analytics-card">
+                <h4>Avg Rating</h4>
+                <p class="big-number" id="avgRating">4.8⭐</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-section">
+        <h3>🍕 JB Pizza's</h3>
+        <p>Serve hot, fresh pizzas made with love and care. Quality in every bite!</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('menu')">Menu</a></li>
+          <li><a href="#" onclick="showPage('offers')">Offers</a></li>
+          <li><a href="#" onclick="showPage('about')">About</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <p>📱 Facebook | Instagram | Twitter</p>
+        <p>📧 info@jbpizzas.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> JB Pizza's — All Rights Reserved 🍕 | Made with ❤️</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
